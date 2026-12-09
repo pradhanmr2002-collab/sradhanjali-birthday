@@ -210,6 +210,39 @@
       margin-top: 8px;
     }
     .primary-btn:active { transform: scale(0.97); }
+
+    /* Final letter button highlight */
+    #openLetterBtn {
+      position: relative;
+      isolation: isolate;
+      border: 1.5px solid rgba(255, 226, 160, 0.95);
+      box-shadow: 0 0 0 3px rgba(255, 214, 230, 0.72),
+                  0 0 22px rgba(255, 105, 155, 0.62),
+                  0 7px 22px rgba(230, 57, 107, 0.34);
+      animation: letterGlowPulse 2.2s ease-in-out 2s infinite;
+    }
+    #openLetterBtn::before,
+    #openLetterBtn::after {
+      content: "♥";
+      position: absolute;
+      z-index: -1;
+      color: #ff8bb5;
+      font-size: 17px;
+      opacity: 0;
+      pointer-events: none;
+      animation: letterHeartFloat 2.8s ease-in-out 2s infinite;
+    }
+    #openLetterBtn::before { left: 12%; bottom: 3px; }
+    #openLetterBtn::after { right: 13%; bottom: 1px; animation-delay: 2.7s; }
+    @keyframes letterGlowPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(255,214,230,.72), 0 0 18px rgba(255,105,155,.48), 0 7px 22px rgba(230,57,107,.34); }
+      50% { transform: scale(1.035); box-shadow: 0 0 0 5px rgba(255,226,160,.52), 0 0 30px rgba(255,105,155,.78), 0 8px 25px rgba(230,57,107,.4); }
+    }
+    @keyframes letterHeartFloat {
+      0% { opacity: 0; transform: translateY(3px) scale(.7) rotate(-12deg); }
+      20% { opacity: .9; }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.15) rotate(12deg); }
+    }
     .primary-btn.room-locked {
       background: #f6e4ec !important;
       color: #7a3a55 !important;
@@ -866,6 +899,72 @@
     .heart-tree .trunk { stroke-dasharray:720; stroke-dashoffset:720; animation: drawTrunk 3.2s ease .1s forwards; }
     .heart-tree .leaf-heart { opacity:0; animation: leafPop .85s cubic-bezier(.3,1.3,.5,1) forwards; }
     @keyframes leafPop { 0% { opacity:0; transform:scale(0); } 55% { opacity:1; transform:scale(1.15); } 100% { opacity:1; transform:scale(1); } }
+  
+    /* Floating keepsake envelope above the final letter button */
+    .letter-teaser {
+      width: 100%; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 7px; margin: 2px 0 0;
+      text-align: center; pointer-events: none;
+      animation: teaserFadeIn .8s ease-out 1.4s both;
+    }
+    .letter-teaser-caption {
+      color: #b83266; font-family: Georgia, serif; font-size: 12px;
+      font-weight: 700; letter-spacing: .7px;
+      text-shadow: 0 1px 8px rgba(255, 183, 207, .65);
+    }
+    .keepsake-envelope {
+      position: relative; width: 82px; height: 55px; border-radius: 7px;
+      background: linear-gradient(145deg, #fff7fa 0%, #ffd4e2 55%, #f5a9c3 100%);
+      border: 1px solid rgba(190, 73, 119, .35);
+      box-shadow: 0 8px 18px rgba(177, 57, 104, .22), 0 0 18px rgba(255, 190, 215, .7);
+      animation: envelopeFloat 2.8s ease-in-out 1.5s infinite;
+      transform-origin: 50% 70%;
+    }
+    .keepsake-envelope::before {
+      content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(145deg, transparent 49%, rgba(222, 117, 157, .42) 50%, transparent 51%),
+                  linear-gradient(35deg, transparent 49%, rgba(222, 117, 157, .35) 50%, transparent 51%);
+      border-radius: 6px;
+    }
+    .keepsake-envelope::after {
+      content: ""; position: absolute; z-index: 3; left: 0; top: -1px;
+      width: 100%; height: 58%;
+      background: linear-gradient(160deg, #ffeaf1, #f7b4cb);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 6px 6px 0 0;
+      filter: drop-shadow(0 2px 2px rgba(173, 65, 111, .15));
+    }
+    .envelope-letter {
+      position: absolute; z-index: 1; width: 57px; height: 37px;
+      left: 12px; top: -8px; border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(#fff, #fff8fb); border: 1px solid #f3c6d6;
+      box-shadow: 0 1px 4px rgba(130, 49, 82, .12);
+    }
+    .envelope-letter::before, .envelope-letter::after {
+      content: ""; position: absolute; left: 10px; right: 10px; height: 2px;
+      background: #efc1d1; border-radius: 2px;
+    }
+    .envelope-letter::before { top: 13px; }
+    .envelope-letter::after { top: 20px; right: 17px; }
+    .envelope-seal {
+      position: absolute; z-index: 4; left: 50%; top: 50%;
+      transform: translate(-50%, -5%); width: 19px; height: 19px;
+      display: grid; place-items: center; border-radius: 50%;
+      color: #fff7e7; font-size: 11px;
+      background: radial-gradient(circle at 35% 30%, #ffb5c9, #c83c70 75%);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 2px 6px rgba(139, 39, 79, .28);
+    }
+    .envelope-sparkle { position: absolute; color: #e8b85b; font-size: 13px; z-index: 5;
+      animation: sparkleTwinkle 1.8s ease-in-out infinite; }
+    .envelope-sparkle.one { top: -11px; right: -13px; }
+    .envelope-sparkle.two { bottom: -7px; left: -15px; font-size: 10px; animation-delay: .8s; }
+    .envelope-sparkle.three { top: 10px; left: -17px; font-size: 9px; animation-delay: 1.2s; }
+    @keyframes envelopeFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+    @keyframes sparkleTwinkle { 0%,100% { opacity: .25; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(18deg); } }
+    @keyframes teaserFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .letter-teaser, .keepsake-envelope, .envelope-sparkle { animation: none !important; } }
+
   </style>
 </head>
 <body>
@@ -1488,7 +1587,17 @@
         <p class="text-[11px] text-rose-600 font-semibold">Happy Birthday, meri favourite person 💛</p>
       </div>
 
-      <button class="primary-btn" onclick="openLetter()">Open my letter 💌</button>
+      <div class="letter-teaser" aria-hidden="true">
+        <div class="letter-teaser-caption">A Special Message For You</div>
+        <div class="keepsake-envelope">
+          <div class="envelope-letter"></div>
+          <span class="envelope-seal">♥</span>
+          <span class="envelope-sparkle one">✦</span>
+          <span class="envelope-sparkle two">✧</span>
+          <span class="envelope-sparkle three">✧</span>
+        </div>
+      </div>
+      <button id="openLetterBtn" class="primary-btn" onclick="openLetter()">Open my letter 💌</button>
       <button class="primary-btn" style="margin-top:6px;background:#fff;color:#d13264;border:1.5px solid #f3b6c9;box-shadow:none" onclick="triggerPartyConfetti()">Celebrate Again 🎊</button>
     </section>
 
