@@ -2072,6 +2072,7 @@
 
     function commitStage(stageId) {
       if (stageOrder[currentStageIndex] === 'stage-quotes' && stageId !== 'stage-quotes') leaveQuotesSong();
+      if (stageOrder[currentStageIndex] === 'stage-hearttree' && stageId !== 'stage-hearttree') stopCakeSong();
       document.querySelectorAll('.stage-view').forEach(s => { s.classList.remove('active', 'preinit'); s.style.display = ''; });
       const target = document.getElementById(stageId);
       if (target) {
@@ -2439,7 +2440,7 @@
         setTimeout(() => burstCakeDots(pc.querySelector('.cake-wrap')), 2000);
         setTimeout(() => pc.parentElement.classList.add('text-on'), 3300);
         setTimeout(() => pc.parentElement.classList.add('next-on'), 4800);
-        document.getElementById('pfNext').onclick = () => { stopCakeSong(); layer.remove(); roomCompleted['stage-hearttree'] = false; goToStage('stage-hearttree'); };
+        document.getElementById('pfNext').onclick = () => { layer.remove(); roomCompleted['stage-hearttree'] = false; goToStage('stage-hearttree'); };
       }, 5100);
 
     }
